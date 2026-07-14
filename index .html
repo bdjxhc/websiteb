@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بن القاضي للتأمينات</title>
+  <!-- استدعاء خط أندرويد/جوجل الاحترافي لتجميل الخطوط العربية -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* التنسيقات العامة للموقع */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* قسم الهيدر (رأس الصفحة) */
+    header {
+      background: linear-gradient(135deg, #004080, #0066cc);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      border-bottom: 5px solid #002b55;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    header h2 {
+      font-size: 1.3rem;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    /* شريط التنقل */
+    nav {
+      background: #002b55;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bfff;
+    }
+
+    /* الأقسام العامة */
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      color: #004080;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: #0066cc;
+      border-radius: 2px;
+    }
+
+    /* قسم عن الشركة */
+    #about {
+      background: white;
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    #about p {
+      font-size: 1.15rem;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* قسم الخدمات والكروت */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 5px solid #0066cc;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #004080;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* قسم تواصل معنا */
+    #contact {
+      background: white;
+      padding: 50px 20px;
+      margin-top: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    #contact h2 {
+      margin-bottom: 30px;
+    }
+
+    .contact-info {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #444;
+    }
+
+    /* أزرار وسائل التواصل الاجتماعي المودرن */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 25px;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s, opacity 0.3s;
+      font-size: 1rem;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .facebook { background-color: #1877f2; }
+    .whatsapp { background-color: #25d366; }
+    .email { background-color: #ea4335; }
+
+    /* فوتر الموقع */
+    footer {
+      background: #002b55;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #00bfff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header id="home">
+    <h1>بن القاضي للتأمينات</h1>
+    <h2>نحن نحمي مستقبلك بثقة وأمان</h2>
+  </header>
+
+  <!-- شريط التنقل -->
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#about">عن الشركة</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+
+  <!-- قسم عن الشركة -->
+  <section id="about">
+    <h2>عن بن القاضي للتأمينات</h2>
+    <p>نسعى في بن القاضي للتأمينات لتقديم أفضل حلول وخدمات التأمين المتكاملة لعملائنا، مع الالتزام التام بأعلى معايير الأمان، الموثوقية، والسرعة في تلبية الاحتياجات لضمان راحة بالكم دائماً.</p>
+  </section>
+
+  <!-- قسم خدماتنا والتأمين -->
+  <section id="services">
+    <h2>خدماتنا المتميزة</h2>
+    <div class="services">
+      
+      <!-- كارت التأمين الصحي -->
+      <div class="card">
+        <img src="55.jpg" alt="تأمين صحي" onerror="this.src='https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80&w=400';">
+        <h3>تأمين صحي</h3>
+        <p>رعاية طبية شاملة وحلول صحية مبتكرة لحمايتك وحماية عائلتك على مدار الساعة.</p>
+      </div>
+
+      <!-- كارت تأمين السيارات -->
+      <div class="card">
+        <img src="99.jpg" alt="تأمين سيارات" onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=400';">
+        <h3>تأمين سيارات</h3>
+        <p>تغطية تأمينية كاملة ضد الحوادث والمسؤولية المدنية لتأمين مركبتك بأفضل الأسعار المتاحة.</p>
+      </div>
+
+      <!-- كارت التأمين على الحياة -->
+      <div class="card">
+        <img src="44.jpg" alt="تأمين على الحياة" onerror="this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=400';">
+        <h3>تأمين على الحياة</h3>
+        <p>برامج وخطط ادخارية وتأمينية مرنة تضمن مستقبلاً مالياً آمناً ومستقراً لعائلتك.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- قسم تواصل معنا المطور -->
+  <div id="contact">
+    <h2>تواصل معنا</h2>
+    <div class="contact-info">
+      <p>📍 <strong>العنوان:</strong> الرياض - المملكة العربية السعودية</p>
+    </div>
+    
+    <div class="social-links">
+      <!-- زر الفيسبوك المطور مع الرابط الجديد -->
+      <a href="https://www.facebook.com/share/1MjzRyukBd/" target="_blank" class="social-btn facebook">
+        📘 فيسبوك
+      </a>
+      <!-- زر الواتساب المطور مع الرقم الجديد المنسق للمحادثة المباشرة -->
+      <a href="https://wa.me/966542073606" target="_blank" class="social-btn whatsapp">
+        💬 واتساب
+      </a>
+      <a href="mailto:bswmbswm555@gmail.com" class="social-btn email">
+        ✉️ البريد الإلكتروني
+      </a>
+    </div>
+  </div>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 بن القاضي للتأمينات. تم التطوير بكل حب.</p>
+  </footer>
+
+</body>
+</html>
